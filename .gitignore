@@ -44,5 +44,5 @@ next-env.d.ts
 .superpowers/
 
 .playwright-mcp/
-*.png
+/verify-*.png
 out/
