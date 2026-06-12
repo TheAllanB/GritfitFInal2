@@ -100,6 +100,12 @@
     border-color: var(--color-hairline);
   }
 
+  /* hide native cursor only when the bespoke cursor is active */
+  .cursor-none,
+  .cursor-none * {
+    cursor: none !important;
+  }
+
   /* slim custom scrollbar */
   ::-webkit-scrollbar {
     width: 9px;
