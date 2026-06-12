@@ -9,6 +9,7 @@ import {
 import "./globals.css";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { Cursor } from "@/components/chrome/cursor";
+import { Nav } from "@/components/chrome/nav";
 
 const spectral = Spectral({
   subsets: ["latin"],
@@ -56,6 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fontVars} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-ink text-bone font-sans">
+        <Nav />
         <SmoothScroll>{children}</SmoothScroll>
         <Cursor />
       </body>
