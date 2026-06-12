@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Reveal, FadeUp } from "@/components/motion/reveal";
+import { ImagePlaceholder } from "@/components/site/image-placeholder";
 import type { ClassItem } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -61,6 +62,10 @@ export function ClassRow({
         )}
       >
         <FadeUp>
+          <ImagePlaceholder
+            label={item.name}
+            className="mb-7 aspect-[16/9] w-full"
+          />
           <p className="max-w-md text-base leading-relaxed text-muted">
             {item.blurb}
           </p>

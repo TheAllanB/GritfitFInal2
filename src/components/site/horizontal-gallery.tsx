@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { isTouchDevice, prefersReducedMotion } from "@/components/providers/motion-config";
+import { ImagePlaceholder } from "@/components/site/image-placeholder";
 import type { ClassItem } from "@/lib/content";
 
 function Panel({ item, total }: { item: ClassItem; total: number }) {
@@ -17,6 +18,7 @@ function Panel({ item, total }: { item: ClassItem; total: number }) {
           {item.index}
         </span>
       </div>
+      <ImagePlaceholder label={item.name} className="my-6 aspect-[5/3] w-full" />
       <div>
         <h3 className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[0.95] text-bone">
           {item.name}

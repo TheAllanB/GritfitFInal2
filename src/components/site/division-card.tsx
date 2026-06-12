@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ImagePlaceholder } from "@/components/site/image-placeholder";
 import type { Division } from "@/lib/content";
 
 /** Hard-edged grid cell for a club division; fills + glints gold on hover. */
@@ -13,6 +14,10 @@ export function DivisionCard({ division }: { division: Division }) {
       <span className="absolute left-0 top-0 h-full w-px origin-top scale-y-0 bg-gold transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100" />
 
       <div>
+        <ImagePlaceholder
+          label={division.name}
+          className="mb-6 aspect-[16/10] w-full"
+        />
         <span className="font-num text-sm tracking-[0.1em] text-gold">
           {division.index}
         </span>

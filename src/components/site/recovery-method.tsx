@@ -1,4 +1,5 @@
 import { Reveal, FadeUp } from "@/components/motion/reveal";
+import { ImagePlaceholder } from "@/components/site/image-placeholder";
 import { cn } from "@/lib/utils";
 import type { RecoveryMethod as RM } from "@/lib/content";
 
@@ -53,6 +54,10 @@ export function RecoveryMethod({ method }: { method: RM }) {
 
       <div className={cn("md:col-span-5", flip ? "md:order-1" : "md:order-2")}>
         <FadeUp>
+          <ImagePlaceholder
+            label={method.name}
+            className="mb-7 aspect-[4/3] w-full"
+          />
           <p className="max-w-md text-base leading-relaxed text-muted">
             {method.blurb}
           </p>

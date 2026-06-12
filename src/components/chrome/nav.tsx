@@ -6,29 +6,93 @@ import { AnimatePresence, motion } from "motion/react";
 import { Magnetic } from "@/components/motion/magnetic";
 import { cn } from "@/lib/utils";
 
-const LEFT = [
-  { label: "Strength Club", href: "/sc" },
-  { label: "RUSH", href: "/rush" },
-  { label: "Essential Recovery", href: "/er" },
-];
-const RIGHT = [
-  { label: "Trainings", href: "/train/offerings" },
-  { label: "Amenities", href: "/amenities" },
-];
-const ALL = [...LEFT, ...RIGHT, { label: "Join Club", href: "/membership" }];
+type Sub = { label: string; href: string };
+type NavItemDef = { label: string; href: string; items?: Sub[] };
 
-function NavLink({ label, href }: { label: string; href: string }) {
+const LEFT: NavItemDef[] = [
+  {
+    label: "Strength Club",
+    href: "/sc",
+    items: [
+      { label: "About Strength Club", href: "/sc/about" },
+      { label: "Offerings", href: "/sc" },
+    ],
+  },
+  {
+    label: "RUSH",
+    href: "/rush",
+    items: [
+      { label: "About RUSH", href: "/rush/about" },
+      { label: "Offerings", href: "/rush" },
+    ],
+  },
+  {
+    label: "Essential Recovery",
+    href: "/er",
+    items: [
+      { label: "About Recovery", href: "/er/about" },
+      { label: "Offerings", href: "/er" },
+    ],
+  },
+];
+
+const RIGHT: NavItemDef[] = [
+  {
+    label: "Trainings",
+    href: "/train/offerings",
+    items: [
+      { label: "Offerings", href: "/train/offerings" },
+      { label: "Meet the Coaches", href: "/train/coaches" },
+      { label: "Testimonials", href: "/train/testimonials" },
+    ],
+  },
+  {
+    label: "Amenities",
+    href: "/amenities",
+    items: [
+      { label: "About Amenities", href: "/amenities/about" },
+      { label: "Offerings", href: "/amenities" },
+    ],
+  },
+];
+
+/** Desktop nav item with hover-revealed dropdown. */
+function NavItem({ item, align = "left" }: { item: NavItemDef; align?: "left" | "right" }) {
   return (
-    <Magnetic strength={0.4}>
-      <Link
-        href={href}
-        data-cursor="enter"
-        className="group relative inline-block font-sans text-[0.72rem] uppercase tracking-[0.13em] text-bone/85 transition-colors hover:text-bone"
-      >
-        {label}
-        <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
-      </Link>
-    </Magnetic>
+    <div className="group relative">
+      <Magnetic strength={0.35}>
+        <Link
+          href={item.href}
+          data-cursor="enter"
+          className="relative inline-block py-1 font-sans text-[0.72rem] uppercase tracking-[0.13em] text-bone/85 transition-colors hover:text-bone"
+        >
+          {item.label}
+          <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
+        </Link>
+      </Magnetic>
+
+      {item.items && (
+        <div
+          className={cn(
+            "pointer-events-none absolute top-full z-50 pt-4 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:opacity-100",
+            align === "right" ? "right-0" : "left-0",
+          )}
+        >
+          <div className="min-w-[13rem] border border-hairline bg-surface/95 p-2 backdrop-blur-md">
+            {item.items.map((s) => (
+              <Link
+                key={s.href}
+                href={s.href}
+                data-cursor="enter"
+                className="block whitespace-nowrap px-3 py-2.5 font-sans text-[0.7rem] uppercase tracking-[0.1em] text-muted transition-colors hover:bg-raised hover:text-gold"
+              >
+                {s.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -43,13 +107,14 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // lock body scroll while the mobile menu is open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  const allMobile = [...LEFT, ...RIGHT];
 
   return (
     <header className="fixed inset-x-0 top-0 z-[100]">
@@ -71,7 +136,7 @@ export function Nav() {
         {/* left (desktop) */}
         <div className="hidden items-center gap-7 md:flex">
           {LEFT.map((l) => (
-            <NavLink key={l.href} {...l} />
+            <NavItem key={l.href} item={l} align="left" />
           ))}
         </div>
 
@@ -89,7 +154,7 @@ export function Nav() {
         {/* right (desktop) */}
         <div className="hidden items-center justify-end gap-7 md:flex">
           {RIGHT.map((l) => (
-            <NavLink key={l.href} {...l} />
+            <NavItem key={l.href} item={l} align="right" />
           ))}
           <Magnetic strength={0.4}>
             <Link
@@ -124,7 +189,7 @@ export function Nav() {
         </button>
       </motion.nav>
 
-      {/* mobile fullscreen menu */}
+      {/* mobile fullscreen menu with nested sub-items */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -132,12 +197,12 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 top-0 z-0 flex flex-col justify-center gap-2 bg-ink px-8 pt-24 md:hidden"
+            className="fixed inset-0 top-0 z-0 flex flex-col gap-5 overflow-y-auto bg-ink px-8 pb-16 pt-28 md:hidden"
           >
-            <span className="mb-6 font-mono text-[0.6rem] uppercase tracking-[0.28em] text-emerald-light">
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.28em] text-emerald-light">
               [ Navigate ]
             </span>
-            {ALL.map((l, i) => (
+            {allMobile.map((l, i) => (
               <motion.div
                 key={l.href}
                 initial={{ opacity: 0, x: -20 }}
@@ -147,15 +212,33 @@ export function Nav() {
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block py-2 font-serif text-4xl font-medium text-bone"
+                  className="block font-serif text-3xl font-medium text-bone"
                 >
                   {l.label}
-                  {l.label === "Join Club" && (
-                    <span className="text-gold">.</span>
-                  )}
                 </Link>
+                {l.items && (
+                  <div className="mt-2 flex flex-col gap-1 border-l border-hairline pl-4">
+                    {l.items.map((s) => (
+                      <Link
+                        key={s.href}
+                        href={s.href}
+                        onClick={() => setOpen(false)}
+                        className="py-1 font-sans text-xs uppercase tracking-[0.1em] text-muted"
+                      >
+                        {s.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </motion.div>
             ))}
+            <Link
+              href="/membership"
+              onClick={() => setOpen(false)}
+              className="mt-2 w-fit border border-gold/55 px-6 py-3 font-sans text-xs uppercase tracking-[0.16em] text-gold"
+            >
+              Join Club
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>
