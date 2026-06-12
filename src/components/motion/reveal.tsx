@@ -45,24 +45,47 @@ export function Reveal({
       return;
     }
 
-    const ctx = gsap.context(() => {
-      const split = new SplitText(el, {
-        type: "lines,words",
-        linesClass: "reveal-line",
-      });
-      gsap.set(split.lines, { overflow: "hidden" });
-      gsap.set(el, { autoAlpha: 1 });
-      gsap.from(splitBy === "lines" ? split.lines : split.words, {
-        yPercent: 115,
-        duration: 0.9,
-        ease: LUX,
-        stagger: 0.06,
-        delay,
-        scrollTrigger: { trigger: el, start: "top 85%", once: true },
-      });
-    }, el);
+    let ctx: gsap.Context | undefined;
+    let cancelled = false;
+    let started = false;
 
-    return () => ctx.revert();
+    const run = () => {
+      if (cancelled || started || !ref.current) return;
+      started = true;
+      ctx = gsap.context(() => {
+        const split = new SplitText(el, {
+          type: "lines,words",
+          linesClass: "reveal-line",
+        });
+        gsap.set(split.lines, { overflow: "hidden" });
+        gsap.set(el, { autoAlpha: 1 });
+        gsap.from(splitBy === "lines" ? split.lines : split.words, {
+          yPercent: 115,
+          duration: 0.9,
+          ease: LUX,
+          stagger: 0.06,
+          delay,
+          scrollTrigger: { trigger: el, start: "top 85%", once: true },
+        });
+      }, el);
+    };
+
+    // split AFTER fonts load so line boxes measure correctly (otherwise a
+    // reflow can leave a clipped line permanently hidden). Safety fallback if
+    // fonts.ready never resolves.
+    const fallback = setTimeout(run, 800);
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        clearTimeout(fallback);
+        run();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      clearTimeout(fallback);
+      ctx?.revert();
+    };
   }, [delay, splitBy]);
 
   return createElement(

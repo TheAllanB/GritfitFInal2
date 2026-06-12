@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/components/providers/motion-config";
-import { getLenis } from "@/components/providers/smooth-scroll";
+import { getLenis, refreshScroll } from "@/components/providers/smooth-scroll";
 
 const LUX = [0.16, 1, 0.3, 1] as const;
 
@@ -18,11 +18,14 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const reduced = useReducedMotion();
 
-  // reset scroll on every route change
+  // reset scroll on every route change, then re-measure once the new page
+  // (and its transition) has settled so Lenis limits + triggers are correct
   useEffect(() => {
     const lenis = getLenis();
     if (lenis) lenis.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
+    const t = setTimeout(refreshScroll, 700);
+    return () => clearTimeout(t);
   }, [pathname]);
 
   if (reduced) return <>{children}</>;
