@@ -7,6 +7,7 @@ import {
   Oswald,
 } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/providers/smooth-scroll";
 
 const spectral = Spectral({
   subsets: ["latin"],
@@ -54,7 +55,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fontVars} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-ink text-bone font-sans">
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );
