@@ -217,3 +217,56 @@ export const membership = {
   ] satisfies Tier[],
   footnote: "All memberships must be purchased at the club.",
 };
+
+export type RecoveryMethod = {
+  index: string;
+  name: string;
+  dosage: string;
+  temp: "warm" | "cold" | "neutral";
+  blurb: string;
+  closer: string;
+};
+
+export const er = {
+  kicker: "Essential Recovery",
+  coords: "Where recovery hits different",
+  headlineLead: "Where recovery",
+  headlineAccent: "hits different.",
+  intro:
+    "Heat. Cold. Repeat. Move between infrared heat and cold immersion — two extremes, one purpose. Designed to support physical recovery, improve circulation, and build mental resilience through controlled exposure to stress. What changes when you learn to stay calm in the extremes?",
+  methods: [
+    {
+      index: "01",
+      name: "Infrared Sauna",
+      dosage: "2–3× / WK · 10–15 MIN",
+      temp: "warm",
+      blurb:
+        "Deep, soothing heat to relax muscles, recharge the body, and prepare for what's next. Controlled thermal stress stimulates heat-shock proteins and adaptation across cardiovascular function, recovery, and mental well-being. You don't avoid discomfort — you work through it.",
+      closer: "Heat. Discipline. Adaptation.",
+    },
+    {
+      index: "02",
+      name: "Cold Plunge",
+      dosage: "2–3× / WK · 2–3 MIN",
+      temp: "cold",
+      blurb:
+        "Deliberate cold exposure to reduce post-workout soreness and bring the body back to baseline after intense training. Linked with improved stress tolerance, alertness, and sleep quality. Discomfort is expected — shivering is part of the adaptation.",
+      closer: "Cool down with purpose.",
+    },
+    {
+      index: "03",
+      name: "Massage",
+      dosage: "By Appointment",
+      temp: "neutral",
+      blurb:
+        "An appointment-based massage room designed to support muscle recovery, reduce tension, and help you move and feel better between training sessions.",
+      closer: "Recover with intention.",
+    },
+  ] satisfies RecoveryMethod[],
+  cta: {
+    label: "Ready to Recover?",
+    headline: "Heat. Cold. Reset.",
+    primary: { label: "Enquiry Now", href: "/membership" } as Cta,
+    ghost: { label: "View Memberships", href: "/membership" } as Cta,
+  },
+};
