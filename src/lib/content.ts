@@ -22,6 +22,14 @@ export type Stat = {
   label: string;
 };
 
+export type ClassItem = {
+  index: string;
+  name: string;
+  sub: string;
+  blurb: string;
+  href?: string;
+};
+
 export const home = {
   kicker: "The Lux Club",
   coords: "N 40.74° · W 73.98° — EST 2026",
@@ -73,4 +81,86 @@ export const home = {
     { to: 1, suffix: ":3", label: "Coach Ratio" },
     { to: 150, suffix: "+", label: "Members Cap" },
   ] satisfies Stat[],
+};
+
+export const rush = {
+  kicker: "RUSH by GRITFIT",
+  coords: "Move with Meaning",
+  headlineLead: "Move with",
+  headlineAccent: "meaning.",
+  philosophy:
+    "RUSH is our signature training system. One day you're chasing pace and fighting fatigue. The next you're under the bar, building strength. Then you're learning a new skill, finding range through movement, or slowing down long enough to recover and come back stronger. Every class has a purpose. Every session fits the bigger picture. Push hard. Move freely. Recover well. Come back better. This is RUSH.",
+  classes: [
+    {
+      index: "01",
+      name: "PEAK",
+      sub: "Conditioning · Strength · Hybrid",
+      blurb:
+        "Push your aerobic engine and build strength under real effort. ENDURE, STRENGTH BUILD, and HYBRID — structured, progressive, relentless.",
+      href: "/rush/peak",
+    },
+    {
+      index: "02",
+      name: "FLOW",
+      sub: "Reset · Rebuild · Reconnect",
+      blurb:
+        "A curated mix of yoga, movement, and dance to balance your training, restore the body, and sharpen the mind. Breath, mobility, and mindfulness.",
+      href: "/rush/flow",
+    },
+    {
+      index: "03",
+      name: "SKILLAB",
+      sub: "Combat · Calisthenics · Running",
+      blurb:
+        "A performance system built on combat, calisthenics, movement, foundation, and running. Sharpen technique, control, and real-world power.",
+      href: "/rush/skilllab",
+    },
+  ] satisfies ClassItem[],
+  cta: {
+    label: "Ready to move?",
+    headline: "Every session fits the bigger picture.",
+    primary: { label: "Request Membership", href: "/membership" } as Cta,
+    ghost: { label: "View Classes", href: "/rush/peak" } as Cta,
+  },
+};
+
+export const peak = {
+  kicker: "RUSH / PEAK",
+  coords: "Conditioning · Strength · Hybrid",
+  headlineLead: "Build capacity.",
+  headlineAccent: "Go further.",
+  classes: [
+    {
+      index: "01",
+      name: "ENDURE",
+      sub: "45-MIN CONDITIONING",
+      blurb:
+        "A 45-minute conditioning class built to push your aerobic engine and expand your endurance under real effort. Every session blends aerobic base work, threshold training, anaerobic intervals, and minimal-load strength. Designed for all levels.",
+    },
+    {
+      index: "02",
+      name: "STRENGTH BUILD",
+      sub: "45-MIN RESISTANCE",
+      blurb:
+        "A 45-minute resistance training session focused on compound strength, controlled isolation work, and targeted accessories. Every session is part of a 6-week cycle designed with purpose. Structured. Challenging. Progressive.",
+    },
+    {
+      index: "03",
+      name: "HYBRID",
+      sub: "45-MIN HYBRID",
+      blurb:
+        "A 45-minute session where strength meets conditioning. Built on strength work and ENDURE conditioning principles, it blends resistance training with aerobic and anaerobic effort. Strong. Fast. Unstoppable.",
+    },
+  ] satisfies ClassItem[],
+  closers: [
+    "Build capacity. Stay composed. Go further.",
+    "Train with intent. Build strength that lasts.",
+    "Strong. Fast. Unstoppable.",
+  ],
+  cta: {
+    label: "Ready to Start?",
+    headline: "Train with intent. Build strength that lasts.",
+    primary: { label: "Enquiry Now", href: "/membership" } as Cta,
+    ghost: { label: "View More", href: "/rush" } as Cta,
+  },
 };
