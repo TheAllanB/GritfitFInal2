@@ -164,3 +164,56 @@ export const peak = {
     ghost: { label: "View More", href: "/rush" } as Cta,
   },
 };
+
+export type Tier = {
+  name: string;
+  price: string;
+  tagline: string;
+  features: string[];
+  featured?: boolean;
+};
+
+export const membership = {
+  kicker: "Membership",
+  coords: "Choose your commitment",
+  headlineLead: "Choose your",
+  headlineAccent: "commitment.",
+  tiers: [
+    {
+      name: "Open Gym",
+      price: "—",
+      tagline: "Start where you are",
+      features: [
+        "Access to the club during operating hours + amenities",
+        "Choice of Classes or Strength Club",
+        "First class complimentary with required assessment",
+        "One complimentary class with personal trainer guidance",
+        "Nutrition counselling included",
+      ],
+    },
+    {
+      name: "Platinum",
+      price: "—",
+      tagline: "The full experience",
+      featured: true,
+      features: [
+        "Unlimited access to both Classes and Strength Club + amenities",
+        "First class complimentary with required assessment",
+        "One complimentary class with personal trainer guidance",
+        "Nutrition counselling included",
+      ],
+    },
+    {
+      name: "VIP",
+      price: "—",
+      tagline: "Everything, uncapped",
+      features: [
+        "Unlimited Classes, Strength Club + amenities + sauna & cold plunge (based on duration)",
+        "First class complimentary with required assessment",
+        "Personal trainer guidance included (not limited to one)",
+        "Nutrition counselling included",
+      ],
+    },
+  ] satisfies Tier[],
+  footnote: "All memberships must be purchased at the club.",
+};
