@@ -11,6 +11,7 @@ import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { Cursor } from "@/components/chrome/cursor";
 import { Nav } from "@/components/chrome/nav";
 import { Footer } from "@/components/chrome/footer";
+import { PageTransition } from "@/components/chrome/page-transition";
 
 const spectral = Spectral({
   subsets: ["latin"],
@@ -60,7 +61,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-ink text-bone font-sans">
         <Nav />
         <SmoothScroll>
-          {children}
+          <PageTransition>{children}</PageTransition>
           <Footer />
         </SmoothScroll>
         <Cursor />
