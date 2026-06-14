@@ -66,9 +66,14 @@ export function ClassRow({
             label={item.name}
             className="mb-7 aspect-[16/9] w-full"
           />
-          <p className="max-w-md text-base leading-relaxed text-muted">
-            {item.blurb}
-          </p>
+          {(item.paras ?? [item.blurb]).map((para, i) => (
+            <p
+              key={i}
+              className="mt-4 max-w-md text-base leading-relaxed text-muted first:mt-0"
+            >
+              {para}
+            </p>
+          ))}
         </FadeUp>
         {closer && (
           <FadeUp delay={0.15}>
