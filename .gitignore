@@ -46,3 +46,8 @@ next-env.d.ts
 .playwright-mcp/
 /verify-*.png
 out/
+
+brand-options.html
+brand-preview.jpeg
+
+GRITFIT-brand-options.pdf
